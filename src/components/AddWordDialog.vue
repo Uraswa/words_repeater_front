@@ -25,6 +25,15 @@
           :error-message="translationError"
         />
 
+        <q-input
+          v-model="wordData.explanation"
+          outlined
+          label="Пояснение к употреблению (необязательно)"
+          type="textarea"
+          rows="3"
+          class="q-mb-md"
+        />
+
         <div class="q-mb-md">
           <div class="text-subtitle2 q-mb-sm">Примеры использования</div>
           <div v-for="(example, index) in wordData.examples" :key="index" class="row q-mb-sm">
@@ -92,6 +101,7 @@ export default {
       wordData: {
         word: '',
         translation: '',
+        explanation: '',
         examples: ['']
       }
     };
@@ -156,6 +166,7 @@ export default {
         const response = await axios.post('http://localhost:5000/addWord', {
           word: this.wordData.word,
           translation: this.wordData.translation,
+          explanation: this.wordData.explanation,
           examples: examples.length > 0 ? examples : []
         });
 
@@ -193,6 +204,7 @@ export default {
       this.wordData = {
         word: '',
         translation: '',
+        explanation: '',
         examples: ['']
       };
       this.wordError = '';

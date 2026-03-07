@@ -44,6 +44,15 @@
         </q-td>
       </template>
 
+      <template v-slot:body-cell-explanation="props">
+        <q-td :props="props">
+          <div v-if="props.row.explanation" class="text-caption">
+            {{ props.row.explanation }}
+          </div>
+          <span v-else class="text-grey-6">—</span>
+        </q-td>
+      </template>
+
       <template v-slot:body-cell-nextRepeatTime="props">
         <q-td :props="props">
           {{ formatDate(props.row.nextRepeatTime) }}
@@ -114,6 +123,12 @@ export default {
           label: 'Примеры',
           align: 'left',
           field: 'example'
+        },
+        {
+          name: 'explanation',
+          label: 'Пояснение',
+          align: 'left',
+          field: 'explanation'
         },
         {
           name: 'repeatIndex',
